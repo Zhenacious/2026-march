@@ -91,18 +91,24 @@ function DistanceField({ values, onChange }) {
 }
 
 // Weight + reps.
+function WeightField({ values, onChange }) {
+  return (
+    <Field label="Weight (kg)">
+      <button type="button" className={BTN}
+        onClick={() => onChange({ ...values, weightKg: adjustWeight(values.weightKg, -2.5) })}>−</button>
+      <input type="text" inputMode="decimal" value={values.weightKg} onFocus={selectOnFocus}
+        onChange={(e) => onChange({ ...values, weightKg: e.target.value.replace(/[^\d.]/g, '') })}
+        placeholder="0" className={INPUT} />
+      <button type="button" className={BTN}
+        onClick={() => onChange({ ...values, weightKg: adjustWeight(values.weightKg, 2.5) })}>+</button>
+    </Field>
+  );
+}
+
 function StepperPair({ values, onChange }) {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <Field label="Weight (kg)">
-        <button type="button" className={BTN}
-          onClick={() => onChange({ ...values, weightKg: adjustWeight(values.weightKg, -2.5) })}>−</button>
-        <input type="text" inputMode="decimal" value={values.weightKg} onFocus={selectOnFocus}
-          onChange={(e) => onChange({ ...values, weightKg: e.target.value.replace(/[^\d.]/g, '') })}
-          placeholder="0" className={INPUT} />
-        <button type="button" className={BTN}
-          onClick={() => onChange({ ...values, weightKg: adjustWeight(values.weightKg, 2.5) })}>+</button>
-      </Field>
+      <WeightField values={values} onChange={onChange} />
       <Field label="Reps">
         <button type="button" className={BTN}
           onClick={() => onChange({ ...values, reps: adjustReps(values.reps, -1) })}>−</button>
@@ -122,6 +128,18 @@ export default function SetEntryFields({ trackType, values, onChange }) {
     return (
       <div className="space-y-2.5">
         <DistanceField values={values} onChange={onChange} />
+        <TimeSteppers values={values} onChange={onChange} />
+      </div>
+    );
+  }
+  // Loaded carries and sleds: weight, then how far, then how long.
+  if (trackType === 'weight_distance_time') {
+    return (
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-3">
+          <WeightField values={values} onChange={onChange} />
+          <DistanceField values={values} onChange={onChange} />
+        </div>
         <TimeSteppers values={values} onChange={onChange} />
       </div>
     );

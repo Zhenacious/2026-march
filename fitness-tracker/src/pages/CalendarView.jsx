@@ -28,6 +28,7 @@ const CATEGORY_COLORS = {
   biceps:    'bg-violet-500',
   shoulders: 'bg-sky-500',
   mobility:  'bg-teal-500',
+  hyrox:     'bg-lime-400',
 };
 
 const LEGEND_ITEMS = [
@@ -38,6 +39,7 @@ const LEGEND_ITEMS = [
   { label: 'Arms',      color: 'bg-orange-500' },
   { label: 'Abs',       color: 'bg-amber-400' },
   { label: 'Mobility',  color: 'bg-teal-500' },
+  { label: 'Hyrox',     color: 'bg-lime-400' },
 ];
 
 export default function CalendarView() {

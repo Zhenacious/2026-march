@@ -2,6 +2,8 @@
 //   weight_reps   — weight (kg) + reps          (default; e1RM / volume apply)
 //   time          — duration only               (plank, dead hang, stretch)
 //   distance_time — distance (+ unit) + duration (run, row, cycle)
+//   weight_distance_time — load (kg) + distance + duration
+//                          (sled push/pull, farmers carry, sandbag lunge)
 
 export const DEFAULT_TRACK_TYPE = 'weight_reps';
 
@@ -9,6 +11,7 @@ export const TRACK_TYPES = [
   { value: 'weight_reps', label: 'Weight & reps', short: 'Weight' },
   { value: 'time', label: 'Time', short: 'Time' },
   { value: 'distance_time', label: 'Distance & time', short: 'Distance' },
+  { value: 'weight_distance_time', label: 'Weight, distance & time', short: 'Carry' },
 ];
 
 export const DISTANCE_UNITS = ['km', 'mi', 'm'];
@@ -64,10 +67,11 @@ export function prefillFromSet(set, trackType) {
   };
   if (trackType === 'time') {
     Object.assign(v, timeFields(set.duration_seconds));
-  } else if (trackType === 'distance_time') {
+  } else if (trackType === 'distance_time' || trackType === 'weight_distance_time') {
     v.distance = set.distance > 0 ? String(set.distance) : '';
     v.distanceUnit = set.distance_unit || 'km';
     Object.assign(v, timeFields(set.duration_seconds));
+    if (trackType === 'weight_distance_time') v.weightKg = set.weight_kg > 0 ? String(set.weight_kg) : '';
   } else {
     v.weightKg = set.weight_kg > 0 ? String(set.weight_kg) : '';
     v.reps = set.reps > 0 ? String(set.reps) : '';
@@ -80,7 +84,9 @@ export function prefillFromSet(set, trackType) {
 export function isValidEntry(values, trackType) {
   const seconds = hmsToSeconds(values.h, values.m, values.s);
   if (trackType === 'time') return seconds > 0;
-  if (trackType === 'distance_time') return (parseFloat(values.distance) || 0) > 0 || seconds > 0;
+  if (trackType === 'distance_time' || trackType === 'weight_distance_time') {
+    return (parseFloat(values.distance) || 0) > 0 || seconds > 0;
+  }
   return (parseInt(values.reps, 10) || 0) > 0;
 }
 
@@ -89,10 +95,11 @@ export function setPayloadFromValues(values, trackType) {
   const base = { weight_kg: 0, reps: 0, distance: 0, distance_unit: 'km', duration_seconds: 0 };
   if (trackType === 'time') {
     base.duration_seconds = hmsToSeconds(values.h, values.m, values.s);
-  } else if (trackType === 'distance_time') {
+  } else if (trackType === 'distance_time' || trackType === 'weight_distance_time') {
     base.distance = parseFloat(values.distance) || 0;
     base.distance_unit = values.distanceUnit || 'km';
     base.duration_seconds = hmsToSeconds(values.h, values.m, values.s);
+    if (trackType === 'weight_distance_time') base.weight_kg = parseFloat(values.weightKg) || 0;
   } else {
     base.weight_kg = parseFloat(values.weightKg) || 0;
     base.reps = parseInt(values.reps, 10) || 0;

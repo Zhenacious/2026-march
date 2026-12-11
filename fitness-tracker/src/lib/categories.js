@@ -11,6 +11,7 @@ export const CATEGORY_COLORS = {
   shoulders: { dot: 'bg-sky-500',    badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40',         label: 'Shoulders' },
   mobility:  { dot: 'bg-teal-500',   badge: 'bg-teal-500/20 text-teal-300 border-teal-500/40',     label: 'Mobility' },
   full_body: { dot: 'bg-white',      badge: 'bg-white/20 text-white border-white/40',             label: 'Full Body' },
+  hyrox:     { dot: 'bg-lime-400',   badge: 'bg-lime-400/20 text-lime-300 border-lime-400/40',     label: 'Hyrox' },
 };
 
 export const MUSCLE_GROUPS = [
@@ -23,9 +24,10 @@ export const MUSCLE_GROUPS = [
   { label: 'Abs',       categories: ['abs'] },
   { label: 'Mobility',  categories: ['mobility'] },
   { label: 'Full Body', categories: ['full_body'] },
+  { label: 'Hyrox',     categories: ['hyrox'] },
 ];
 
-export const CATEGORY_OPTIONS = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'legs', 'abs', 'mobility', 'full_body'];
+export const CATEGORY_OPTIONS = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'legs', 'abs', 'mobility', 'full_body', 'hyrox'];
 
 // The display name for a category key — 'full_body' reads as 'Full Body' rather
 // than the raw key, which is why callers should never capitalize keys themselves.

@@ -30,10 +30,10 @@ const BACKGROUNDS = {
 
 export function getAppearance() {
   let theme = 'material';
-  let mode = 'light';
+  let mode = 'dark';
   try {
     if (localStorage.getItem(THEME_KEY) === 'classic') theme = 'classic';
-    if (localStorage.getItem(MODE_KEY) === 'dark') mode = 'dark';
+    if (localStorage.getItem(MODE_KEY) === 'light') mode = 'light';
   } catch { /* storage blocked: use defaults */ }
   return { theme, mode };
 }

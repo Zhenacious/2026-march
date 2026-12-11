@@ -147,6 +147,9 @@ export default function Exercises() {
       const categoryByName = Object.fromEntries(
         SEED_EXERCISES.map((ex) => [ex.name, ex.category])
       );
+      const trackTypeByName = Object.fromEntries(
+        SEED_EXERCISES.map((ex) => [ex.name, ex.trackType])
+      );
       const candidates = SEED_EXERCISES.map((ex) => ex.name);
       const existing = exercises.map((ex) => ex.name);
 
@@ -176,7 +179,7 @@ export default function Exercises() {
           user_id: user.id,
           name,
           category: categoryByName[name],
-          track_type: defaultTrackTypeForCategory(categoryByName[name]),
+          track_type: trackTypeByName[name] || defaultTrackTypeForCategory(categoryByName[name]),
         }));
 
       if (records.length === 0) {

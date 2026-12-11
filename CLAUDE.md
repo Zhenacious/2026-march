@@ -42,6 +42,8 @@ A React + Supabase fitness tracker app located in `fitness-tracker/`.
 - `workouts` — `id, user_id, date`
 - `workout_sets` — `id, workout_id, exercise_name, weight_kg, reps, distance, distance_unit, duration_seconds, set_order, set_type`
 - `exercises` — `id, user_id, name, category, track_type`
+  - `track_type`: `weight_reps`, `time`, `distance_time`, or `weight_distance_time` (sleds and carries). Category `hyrox` holds the Hyrox stations.
+  - Starter list for new users is `src/lib/seedExercises.js` (naming standard in its header, checked against free-exercise-db). Hyrox was added to existing accounts by migration 016.
 - `body_weights` — `id, user_id, date, weight_kg` (one per user per day)
 - Food tables (`food_entries`, `custom_foods`, `user_settings`) — see `fitness-tracker/PROGRESS.md`
 

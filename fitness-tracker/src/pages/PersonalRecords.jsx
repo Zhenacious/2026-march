@@ -65,9 +65,17 @@ export default function PersonalRecords() {
               bestE1RM: 0, bestWeight: 0, bestReps: 0, bestE1RMDate: null,
               bestDuration: 0, bestDurationDate: null,
               bestDistance: 0, bestDistanceUnit: null, bestDistanceMeters: 0, bestDistanceDate: null,
+              // Sleds and carries: heaviest load and quickest time
+              heaviestLoad: 0, fastestDuration: 0, fastestDurationDate: null,
             };
           }
           const rec = byExercise[name];
+
+          if ((s.weight_kg || 0) > rec.heaviestLoad) rec.heaviestLoad = s.weight_kg;
+          if (s.duration_seconds > 0 && (!rec.fastestDuration || s.duration_seconds < rec.fastestDuration)) {
+            rec.fastestDuration = s.duration_seconds;
+            rec.fastestDurationDate = date;
+          }
 
           const effW = effectiveWeight(s.weight_kg, s.reps, date, bodyWeights);
           const reps = s.reps || 0;
@@ -192,6 +200,27 @@ export default function PersonalRecords() {
                     <p className="text-zinc-600 text-xs mb-0.5">Best time</p>
                     <p className="text-amber-400 font-bold text-base leading-none">{formatDuration(rec.bestDuration)}</p>
                   </div>
+                ) : rec.trackType === 'weight_distance_time' ? (
+                  <div className="grid grid-cols-3 gap-3 ml-7">
+                    <div>
+                      <p className="text-zinc-600 text-xs mb-0.5">Fastest</p>
+                      <p className="text-amber-400 font-bold text-base leading-none">
+                        {rec.fastestDuration ? formatDuration(rec.fastestDuration) : '—'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-zinc-600 text-xs mb-0.5">Heaviest</p>
+                      <p className="text-zinc-200 font-semibold text-base leading-none">
+                        {rec.heaviestLoad}<span className="text-zinc-500 text-xs font-normal ml-0.5">kg</span>
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-zinc-600 text-xs mb-0.5">Longest</p>
+                      <p className="text-zinc-200 font-semibold text-base leading-none">
+                        {rec.bestDistance}<span className="text-zinc-500 text-xs font-normal ml-0.5">{rec.bestDistanceUnit}</span>
+                      </p>
+                    </div>
+                  </div>
                 ) : rec.trackType === 'distance_time' ? (
                   <div className="grid grid-cols-2 gap-3 ml-7">
                     <div>
@@ -229,6 +258,7 @@ export default function PersonalRecords() {
                 )}
                 {(() => {
                   const prDate = rec.trackType === 'time' ? rec.bestDurationDate
+                    : rec.trackType === 'weight_distance_time' ? (rec.fastestDurationDate || rec.bestDistanceDate)
                     : rec.trackType === 'distance_time' ? (rec.bestDurationDate || rec.bestDistanceDate)
                     : rec.bestE1RMDate;
                   return prDate && (

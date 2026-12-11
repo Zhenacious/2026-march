@@ -20,7 +20,8 @@ export default async function handler(req, res) {
         {
           role: 'user',
           content: `Categorize each of these gym exercises into exactly one of these categories:
-chest, back, shoulders, biceps, triceps, legs, abs, mobility
+chest, back, shoulders, biceps, triceps, legs, abs, mobility, hyrox
+(hyrox = the Hyrox race stations and running: SkiErg, sled push/pull, burpee broad jump, rowing, farmers carry, sandbag lunge, wall ball)
 
 Rules:
 - Reply ONLY with a JSON object mapping exercise name to category

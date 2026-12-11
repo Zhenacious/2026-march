@@ -28,7 +28,7 @@ export async function maybeSeedExercises(user) {
         user_id: user.id,
         name: ex.name,
         category: ex.category,
-        track_type: defaultTrackTypeForCategory(ex.category),
+        track_type: ex.trackType || defaultTrackTypeForCategory(ex.category),
       }));
       const { error: insertErr } = await supabase
         .from('exercises')
