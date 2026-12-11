@@ -18,12 +18,16 @@ import {
   Trophy,
   RefreshCw,
   Plug,
+  Sun,
+  Moon,
 } from 'lucide-react';
+import { FOOD_TRACKING_ENABLED } from '../lib/features';
+import { THEMES, getAppearance, saveAppearance } from '../lib/theme';
 
 // Shown for the moment a page's code is being fetched (pages load on demand).
 function PageSkeleton() {
   return (
-    <SkeletonTheme baseColor="#27272a" highlightColor="#3f3f46">
+    <SkeletonTheme baseColor="var(--color-zinc-800)" highlightColor="var(--color-zinc-700)">
       <div className="max-w-lg mx-auto px-4 pt-6">
         <Skeleton height={28} width={160} />
         <div className="mt-6 space-y-3">
@@ -41,7 +45,9 @@ const moreNavItems = [
   { to: '/records',     label: 'Personal Records', icon: Trophy },
   { to: '/trends',      label: 'Trends',           icon: BarChart3 },
   { to: '/calendar',    label: 'Calendar',         icon: Calendar },
-  { to: '/foods',       label: 'My Foods',         icon: Apple },
+  FOOD_TRACKING_ENABLED
+    ? { to: '/foods',     label: 'My Foods',         icon: Apple }
+    : { to: '/food',      label: 'Food',             icon: Apple },
   { to: '/body-weight', label: 'Body weight',      icon: Scale },
   { to: '/dashboard',   label: 'Stats',            icon: LayoutDashboard },
   { to: '/import',      label: 'Import / Export',  icon: Upload },
@@ -53,6 +59,14 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
+
+  // Design style (Material / Classic) and Light / Dark, saved on this device.
+  const [appearance, setAppearance] = useState(getAppearance);
+  function changeAppearance(patch) {
+    const next = { ...appearance, ...patch };
+    setAppearance(next);
+    saveAppearance(next);
+  }
 
   // A new build has been downloaded and is waiting (see main.jsx). It applies
   // itself when the app goes to the background, or right away via this bar.
@@ -210,6 +224,50 @@ export default function Layout() {
                   {label}
                 </NavLink>
               ))}
+
+              {/* Appearance: design style + light/dark */}
+              <div className="px-4 pt-4 pb-1">
+                <p className="text-zinc-500 text-xs font-medium mb-2">Appearance</p>
+                <div className="flex gap-2">
+                  {THEMES.map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => changeAppearance({ theme: id })}
+                      aria-pressed={appearance.theme === id}
+                      className={`flex-1 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                        appearance.theme === id
+                          ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                          : 'border-zinc-700 text-zinc-300 hover:bg-zinc-800'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {appearance.theme === 'classic' ? (
+                  <p className="text-zinc-600 text-xs mt-2">Classic is the original dark look.</p>
+                ) : (
+                  <div className="flex gap-2 mt-2">
+                    {[['light', 'Light', Sun], ['dark', 'Dark', Moon]].map(([id, label, Icon]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => changeAppearance({ mode: id })}
+                        aria-pressed={appearance.mode === id}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-semibold border transition-colors ${
+                          appearance.mode === id
+                            ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                            : 'border-zinc-700 text-zinc-300 hover:bg-zinc-800'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden />
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
             <div className="border-t border-zinc-800 px-3 pt-2 pb-4 space-y-2">
               <div className="flex items-center gap-2 px-4 py-2">

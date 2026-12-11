@@ -8,15 +8,16 @@ import { supabase } from '../lib/supabase';
 import { fetchAllRows } from '../lib/fetchAll';
 import { useAuth } from '../contexts/AuthContext';
 import { entryTotals } from '../lib/food';
+import { FOOD_TRACKING_ENABLED } from '../lib/features';
 
 const RANGES = [[14, '2 weeks'], [30, '1 month'], [90, '3 months']];
 
 // Bar/line hues, checked against the dark chart surface for lightness band,
 // chroma, CVD separation and contrast before use.
-const C_CALORIES = '#0d9488';
+const C_CALORIES = 'var(--color-teal-600)';
 const C_GOAL = '#d97706';
 const C_PROTEIN = '#0284c7';
-const C_VOLUME = '#0d9488';
+const C_VOLUME = 'var(--color-teal-600)';
 const C_SETS = '#8b5cf6';
 
 function ChartTooltip({ active, payload, label, unit }) {
@@ -46,12 +47,12 @@ function ChartCard({ title, subtitle, hasData, children }) {
   );
 }
 
-const axisTick = { fill: '#71717a', fontSize: 11 };
-const axisLine = { stroke: '#3f3f46' };
+const axisTick = { fill: 'var(--color-zinc-500)', fontSize: 11 };
+const axisLine = { stroke: 'var(--color-zinc-700)' };
 
 export default function Trends() {
   const { user } = useAuth();
-  const [tab, setTab] = useState('food');
+  const [tab, setTab] = useState(FOOD_TRACKING_ENABLED ? 'food' : 'workout');
   const [days, setDays] = useState(30);
   const [foodRows, setFoodRows] = useState([]);
   const [workoutRows, setWorkoutRows] = useState([]); // { date, volume, sets }
@@ -170,6 +171,7 @@ export default function Trends() {
         </div>
       )}
 
+      {FOOD_TRACKING_ENABLED && (
       <div className="flex bg-zinc-900 border border-zinc-800 rounded-xl p-1 mb-4">
         {[['workout', 'Workout'], ['food', 'Food']].map(([key, label]) => (
           <button key={key} onClick={() => setTab(key)}
@@ -180,6 +182,7 @@ export default function Trends() {
           </button>
         ))}
       </div>
+      )}
 
       <div className="flex gap-2 mb-6">
         {RANGES.map(([value, label]) => (
@@ -200,10 +203,10 @@ export default function Trends() {
             hasData={hasFood}
           >
             <BarChart data={foodData} margin={{ top: 5, right: 8, left: 0, bottom: 5 }} barCategoryGap={2}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" vertical={false} />
               <XAxis dataKey="label" tick={axisTick} axisLine={axisLine} tickLine={false} minTickGap={24} />
               <YAxis tick={axisTick} axisLine={axisLine} tickLine={false} width={44} />
-              <Tooltip cursor={{ fill: '#ffffff10' }} content={<ChartTooltip unit="kcal" />} />
+              <Tooltip cursor={{ fill: '#8882' }} content={<ChartTooltip unit="kcal" />} />
               {goal && <ReferenceLine y={goal} stroke={C_GOAL} strokeDasharray="4 4" strokeWidth={2} />}
               <Bar dataKey="calories" fill={C_CALORIES} radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -211,10 +214,10 @@ export default function Trends() {
 
           <ChartCard title="Protein per day" hasData={hasFood}>
             <BarChart data={foodData} margin={{ top: 5, right: 8, left: 0, bottom: 5 }} barCategoryGap={2}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" vertical={false} />
               <XAxis dataKey="label" tick={axisTick} axisLine={axisLine} tickLine={false} minTickGap={24} />
               <YAxis tick={axisTick} axisLine={axisLine} tickLine={false} width={44} unit=" g" />
-              <Tooltip cursor={{ fill: '#ffffff10' }} content={<ChartTooltip unit="g protein" />} />
+              <Tooltip cursor={{ fill: '#8882' }} content={<ChartTooltip unit="g protein" />} />
               <Bar dataKey="protein" fill={C_PROTEIN} radius={[4, 4, 0, 0]} />
             </BarChart>
           </ChartCard>
@@ -223,20 +226,20 @@ export default function Trends() {
         <div className="flex flex-col gap-4">
           <ChartCard title="Training volume per day" subtitle="Weight × reps, added up across every set" hasData={hasWorkouts}>
             <BarChart data={volumeData} margin={{ top: 5, right: 8, left: 0, bottom: 5 }} barCategoryGap={2}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" vertical={false} />
               <XAxis dataKey="label" tick={axisTick} axisLine={axisLine} tickLine={false} minTickGap={24} />
               <YAxis tick={axisTick} axisLine={axisLine} tickLine={false} width={52} />
-              <Tooltip cursor={{ fill: '#ffffff10' }} content={<ChartTooltip unit="kg lifted" />} />
+              <Tooltip cursor={{ fill: '#8882' }} content={<ChartTooltip unit="kg lifted" />} />
               <Bar dataKey="volume" fill={C_VOLUME} radius={[4, 4, 0, 0]} />
             </BarChart>
           </ChartCard>
 
           <ChartCard title="Sets per week" subtitle="Weeks start on Monday" hasData={setsPerWeek.length > 0}>
             <BarChart data={setsPerWeek} margin={{ top: 5, right: 8, left: 0, bottom: 5 }} barCategoryGap={6}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" vertical={false} />
               <XAxis dataKey="label" tick={axisTick} axisLine={axisLine} tickLine={false} minTickGap={24} />
               <YAxis tick={axisTick} axisLine={axisLine} tickLine={false} width={44} allowDecimals={false} />
-              <Tooltip cursor={{ fill: '#ffffff10' }} content={<ChartTooltip unit="sets" />} />
+              <Tooltip cursor={{ fill: '#8882' }} content={<ChartTooltip unit="sets" />} />
               <Bar dataKey="sets" fill={C_SETS} radius={[4, 4, 0, 0]} />
             </BarChart>
           </ChartCard>

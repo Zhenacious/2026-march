@@ -4,6 +4,7 @@ import { useAuth } from './contexts/AuthContext';
 import Layout from './components/Layout';
 import Auth from './pages/Auth';
 import Today from './pages/Today';
+import { FOOD_TRACKING_ENABLED } from './lib/features';
 
 // Every page except Today (the daily one) loads on demand, so the phone only
 // downloads and parses the code for the screen it is actually showing. The
@@ -40,6 +41,7 @@ const PersonalRecords = lazyPage(() => import('./pages/PersonalRecords'));
 const Trends = lazyPage(() => import('./pages/Trends'));
 const MyFoods = lazyPage(() => import('./pages/MyFoods'));
 const ConnectClaude = lazyPage(() => import('./pages/ConnectClaude'));
+const Food = lazyPage(() => import('./pages/Food'));
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -96,7 +98,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/today" replace />} />
       <Route path="/workouts" element={<WorkoutsRedirect />} />
-      <Route path="/food" element={<FoodRedirect />} />
+      {FOOD_TRACKING_ENABLED && <Route path="/food" element={<FoodRedirect />} />}
 
       <Route
         path="/login"
@@ -124,7 +126,8 @@ export default function App() {
         <Route path="/body-weight" element={<BodyWeightTracker />} />
         <Route path="/records" element={<PersonalRecords />} />
         <Route path="/trends" element={<Trends />} />
-        <Route path="/foods" element={<MyFoods />} />
+        <Route path="/foods" element={FOOD_TRACKING_ENABLED ? <MyFoods /> : <Navigate to="/food" replace />} />
+        {!FOOD_TRACKING_ENABLED && <Route path="/food" element={<Food />} />}
         <Route path="/connect-claude" element={<ConnectClaude />} />
       </Route>
 

@@ -463,11 +463,11 @@ export default function ExerciseHistory() {
                 {chartData.length > 1 ? (
                   <ResponsiveContainer width="100%" height={200}>
                     <LineChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" />
-                      <XAxis dataKey="date" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} />
-                      <YAxis tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} unit=" kg" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" />
+                      <XAxis dataKey="date" tick={{ fill: 'var(--color-zinc-500)', fontSize: 10 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} />
+                      <YAxis tick={{ fill: 'var(--color-zinc-500)', fontSize: 10 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} unit=" kg" />
                       <Tooltip content={<CustomTooltip />} />
-                      <Line type="monotone" dataKey="Est. 1RM" stroke="#14b8a6" strokeWidth={2} dot={{ fill: '#14b8a6', r: 3 }} activeDot={{ r: 5 }} />
+                      <Line type="monotone" dataKey="Est. 1RM" stroke="var(--color-teal-500)" strokeWidth={2} dot={{ fill: 'var(--color-teal-500)', r: 3 }} activeDot={{ r: 5 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
@@ -481,11 +481,11 @@ export default function ExerciseHistory() {
                 {chartData.length > 0 ? (
                   <ResponsiveContainer width="100%" height={200}>
                     <BarChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" />
-                      <XAxis dataKey="date" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} />
-                      <YAxis tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} unit=" kg" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" />
+                      <XAxis dataKey="date" tick={{ fill: 'var(--color-zinc-500)', fontSize: 10 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} />
+                      <YAxis tick={{ fill: 'var(--color-zinc-500)', fontSize: 10 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} unit=" kg" />
                       <Tooltip content={<CustomTooltip />} />
-                      <Bar dataKey="Volume (kg)" fill="#0d9488" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="Volume (kg)" fill="var(--color-teal-600)" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (

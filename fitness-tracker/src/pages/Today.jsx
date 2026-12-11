@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import TodayFood from '../components/TodayFood';
+import { FOOD_TRACKING_ENABLED } from '../lib/features';
 import { supabase } from '../lib/supabase';
 import { fetchAllRows } from '../lib/fetchAll';
 import { friendlyDbError } from '../lib/foodEntries';
@@ -542,7 +543,7 @@ export default function Today() {
 
   const selectedDate = searchParams.get('date') || getTodayStr();
   // Workout | Food tab lives in the URL so back/refresh keep your place
-  const activeTab = searchParams.get('tab') === 'food' ? 'food' : 'workout';
+  const activeTab = FOOD_TRACKING_ENABLED && searchParams.get('tab') === 'food' ? 'food' : 'workout';
   function switchTab(tab) {
     const next = new URLSearchParams(searchParams);
     if (tab === 'food') next.set('tab', 'food'); else next.delete('tab');
@@ -1081,7 +1082,7 @@ export default function Today() {
 
   if (loading) {
     return (
-      <SkeletonTheme baseColor="#27272a" highlightColor="#3f3f46">
+      <SkeletonTheme baseColor="var(--color-zinc-800)" highlightColor="var(--color-zinc-700)">
         <div className="max-w-lg mx-auto px-4 pt-[max(1.25rem,env(safe-area-inset-top,0px))] pb-8">
           <div className="flex items-center justify-between mb-6">
             <Skeleton circle width={36} height={36} />
@@ -1151,8 +1152,8 @@ export default function Today() {
         </div>
       )}
 
-      {/* Workout | Food tab switcher */}
-      <div className="px-4 pb-3">
+      {/* Workout | Food tab switcher (hidden while food tracking is off) */}
+      {FOOD_TRACKING_ENABLED && <div className="px-4 pb-3">
         <div className="flex bg-zinc-900 border border-zinc-800 rounded-xl p-1">
           {[['workout', 'Workout'], ['food', 'Food']].map(([key, label]) => (
             <button key={key} onClick={() => switchTab(key)}
@@ -1163,7 +1164,7 @@ export default function Today() {
             </button>
           ))}
         </div>
-      </div>
+      </div>}
 
       {!isToday && (
         <div className="flex justify-center pb-2 px-4">

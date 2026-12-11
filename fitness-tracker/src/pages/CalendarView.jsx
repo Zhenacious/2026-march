@@ -17,6 +17,7 @@ import {
 } from 'date-fns';
 import { ChevronLeft, ChevronRight, X, ArrowRight } from 'lucide-react';
 import { dayTotals, entryTotals, amountLabel, MEAL_TYPES, MEAL_LABELS } from '../lib/food';
+import { FOOD_TRACKING_ENABLED } from '../lib/features';
 
 const CATEGORY_COLORS = {
   chest:     'bg-rose-500',
@@ -197,6 +198,7 @@ export default function CalendarView() {
       <h1 className="text-xl font-bold text-zinc-100 mb-1">Calendar</h1>
       <p className="text-zinc-400 text-xs mb-4">Your history at a glance</p>
 
+      {FOOD_TRACKING_ENABLED && (
       <div className="flex bg-zinc-900 border border-zinc-800 rounded-xl p-1 mb-4 max-w-xs">
         {[['workout', 'Workout'], ['food', 'Food']].map(([key, label]) => (
           <button key={key} onClick={() => { setView(key); setSelectedDay(null); }}
@@ -207,6 +209,7 @@ export default function CalendarView() {
           </button>
         ))}
       </div>
+      )}
 
       {error && (
         <div className="bg-red-950 border border-red-800 text-red-300 px-4 py-3 rounded-lg mb-4 text-sm">

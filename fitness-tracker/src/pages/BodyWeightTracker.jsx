@@ -138,11 +138,11 @@ export default function BodyWeightTracker() {
           <h2 className="text-zinc-100 font-semibold mb-5">Weight Over Time</h2>
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3f3f46" />
-              <XAxis dataKey="date" tick={{ fill: '#71717a', fontSize: 11 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} />
-              <YAxis tick={{ fill: '#71717a', fontSize: 11 }} axisLine={{ stroke: '#3f3f46' }} tickLine={false} unit=" kg" domain={['auto', 'auto']} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-zinc-700)" />
+              <XAxis dataKey="date" tick={{ fill: 'var(--color-zinc-500)', fontSize: 11 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} />
+              <YAxis tick={{ fill: 'var(--color-zinc-500)', fontSize: 11 }} axisLine={{ stroke: 'var(--color-zinc-700)' }} tickLine={false} unit=" kg" domain={['auto', 'auto']} />
               <Tooltip content={<CustomTooltip />} />
-              <Line type="monotone" dataKey="Weight (kg)" stroke="#14b8a6" strokeWidth={2} dot={{ fill: '#14b8a6', r: 3 }} activeDot={{ r: 5 }} />
+              <Line type="monotone" dataKey="Weight (kg)" stroke="var(--color-teal-500)" strokeWidth={2} dot={{ fill: 'var(--color-teal-500)', r: 3 }} activeDot={{ r: 5 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

@@ -47,6 +47,11 @@ A React + Supabase fitness tracker app located in `fitness-tracker/`.
 
 Schema changes go in `fitness-tracker/supabase/migrations/` and are applied with `npm run migrate`.
 
+## Look and food switches
+
+- **Themes:** default is **Material** (lavender + purple, soft shadows) with Light/Dark; **Classic** is the original dark teal look. Chosen in More → Appearance, saved per device (`src/lib/theme.js`). Material works by re-mapping Tailwind colour variables in `src/themes/material.css` — keep writing normal classes (`bg-zinc-900`, `bg-teal-600`); never hard-code hex colours (use `var(--color-…)` in charts).
+- **Food tracking is hidden** (`FOOD_TRACKING_ENABLED = false` in `src/lib/features.js`); code and data are kept. `/food` is a page linking to the OpenMacro calorie app instead.
+
 ## Claude connector
 
 `fitness-tracker/api/mcp.js` is a read-only MCP server so Claude (claude.ai project or Claude Code) can pull workouts, exercise history, food and body weight live. Each user makes their own link on the **Connect to Claude** page (`/connect-claude`); keys are stored hashed in `connector_keys` and resolved in `api/_connectorAuth.js` with the server-only `SUPABASE_SERVICE_ROLE_KEY`. Every query must filter to the resolved user (`npm run test:connector` checks this). Setup lives in `docs/claude-connector.md`. Keep it read-only; never add a tool that writes.

@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { Dumbbell, CalendarDays, BarChart3, Plus, Upload, Utensils, Flame, Trophy } from 'lucide-react';
 import { format, parseISO, subDays } from 'date-fns';
 import { entryTotals } from '../lib/food';
+import { FOOD_TRACKING_ENABLED } from '../lib/features';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -137,7 +138,7 @@ export default function Dashboard() {
         </button>
 
         <button
-          onClick={() => navigate(`/today?tab=food&date=${today}`)}
+          onClick={() => navigate(FOOD_TRACKING_ENABLED ? `/today?tab=food&date=${today}` : '/food')}
           className="group relative bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 rounded-2xl p-8 text-left transition-colors overflow-hidden"
         >
           <div className="absolute right-6 top-6 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -170,7 +171,7 @@ export default function Dashboard() {
           </div>
 
           {/* Nutrition this week */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex items-center gap-4">
+          {FOOD_TRACKING_ENABLED && <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex items-center gap-4">
             <div className="bg-teal-500/15 rounded-xl p-3 flex-shrink-0">
               <Utensils className="w-6 h-6 text-teal-400" />
             </div>
@@ -185,7 +186,7 @@ export default function Dashboard() {
                 {stats.goalCalories ? ` · goal ${stats.goalCalories.toLocaleString()}` : ''}
               </p>
             </div>
-          </div>
+          </div>}
 
           {/* 7-day activity */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
@@ -194,12 +195,12 @@ export default function Dashboard() {
               {stats.sevenDays.map(({ date, active, ate, label }) => (
                 <div key={date} className="flex flex-col items-center gap-1.5 flex-1">
                   <div className={`w-full rounded-md ${active ? 'bg-teal-500 h-5' : 'bg-zinc-800 h-3'} transition-all`} />
-                  <span className={`w-1.5 h-1.5 rounded-full ${ate ? 'bg-amber-400' : 'bg-zinc-800'}`} />
+                  {FOOD_TRACKING_ENABLED && <span className={`w-1.5 h-1.5 rounded-full ${ate ? 'bg-amber-400' : 'bg-zinc-800'}`} />}
                   <span className="text-zinc-600 text-[10px]">{label}</span>
                 </div>
               ))}
             </div>
-            <p className="text-zinc-600 text-[10px] mt-2">Bar = trained · dot = food logged</p>
+            <p className="text-zinc-600 text-[10px] mt-2">{FOOD_TRACKING_ENABLED ? 'Bar = trained · dot = food logged' : 'Bar = trained'}</p>
           </div>
         </div>
       )}
